@@ -1,132 +1,135 @@
-# Criador de Mini-Jogos Didáticos 🎮📖
+# 🎮 CRIADOR DE MINI-JOGOS DIDÁTICOS
+### Ferramenta web interativa para co-criação de jogos educacionais baseada nos 4 Pilares do Game Design
+
 <p align="center">
-  <img alt="Status do Projeto" src="https://img.shields.io/badge/status-concluído-brightgreen">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=312e81,4338ca,6d28d9,7c3aed&height=120&text=CRIADOR%20DE%20MINI-JOGOS%20DIDÁTICOS&fontAlign=50&fontSize=28&desc=Produção%20de%20Jogos%20Educativos%20•%204%20Pilares%20do%20Game%20Design&descAlign=50&descAlignY=75" alt="Banner Criador de Mini-Jogos Didáticos" />
+</p>
+
+<p align="center">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.herokuapp.com?font=Inter&weight=700&size=20&duration=4000&pause=1000&color=7C3AED&center=true&vCenter=true&width=750&lines=Co-criação+de+Mini-Jogos+Educacionais+em+Tempo+Real;Regras+%E2%80%A2+Mec%C3%A2nicas+%E2%80%A2+Feedback+%E2%80%A2+Engajamento;Modo+Professor+com+Temas+e+Perguntas+Personalizadas;Acessibilidade+com+Alto+Contraste+e+Leitura+em+Voz+Alta" alt="Typing SVG"/>
+  </a>
+</p>
+
+<p align="center">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white">
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white">
+  <img alt="JavaScript ES6+" src="https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="https://criador-de-mini-jogos-didaticos.vercel.app"><img alt="Demo Online" src="https://img.shields.io/badge/Demo-Online_na_Vercel-7c3aed?style=flat"></a>
   <img alt="Último Commit" src="https://img.shields.io/github/last-commit/skyzinha-chan/Criador-de-Mini-Jogos-Didaticos">
   <img alt="Licença" src="https://img.shields.io/github/license/skyzinha-chan/Criador-de-Mini-Jogos-Didaticos">
 </p>
 
-## Sobre o Projeto
-
-O Criador de Mini-Jogos Didáticos é uma ferramenta web interativa, desenvolvida como uma atividade prática para a disciplina de Produção de Jogos Educativos. A aplicação permite que os usuários projetem coletivamente um protótipo de jogo educacional, tomando decisões baseadas nos quatro pilares essenciais do Game Design.
-
-O objetivo é demonstrar de forma prática e colaborativa como Regras, Mecânicas, Feedback e Engajamento se unem para criar uma experiência de aprendizagem funcional e divertida.
-
----
-## 🏛️ Estrutura do Projeto
-
-O projeto agora é composto por múltiplos arquivos HTML e uma estrutura de módulos JavaScript.
-
-1.  **Ferramenta Web Interativa (`index.html`):** O coração do projeto. Uma aplicação de página única que permite à turma configurar e gerar um protótipo de mini-jogo educacional em tempo real.
-2.  **Artigo de Fundamentação Teórica (`GameDesign.pdf`):** Um documento que explora os fundamentos do design de jogos aplicados ao contexto educacional, analisando os quatro pilares que guiaram o desenvolvimento da ferramenta[cite: 21, 23].
-
-A estrutura é:
-
-```
-├── 📁 assets/
-├── 📁 css/
-│   └── 🎨 style.css       # Folha de estilos para customizações visuais.
-├── 📁 docs/
-│   └── 🕹 GameDesign.pdf
-├── 📁 js/
-│   ├── 📜 accessibility.js# Lógica para os recursos de acessibilidade.
-│   ├── 📜 audio.js        # Módulo para controle e reprodução de áudio.
-│   ├── 📜 common.js       # Lógicas comuns a todas as páginas (rodapé).
-│   ├── 📜 configurator.js # Módulo para a lógica da tela de configuração do jogo.
-│   ├── 📜 data-manager.js # Módulo para carregar e mesclar dados padrão e customizados.
-│   ├── 📜 data.js         # Módulo que armazena os dados do jogo (perguntas, etc).
-│   ├── 📜 feedback.js     # Módulo 
-│   ├── 📜 game.js         # Módulo para a lógica principal do jogo (gameplay).
-│   ├── 📜 main.js         # Ponto de entrada da aplicação, orquestra os módulos.
-│   ├── 📜 mecanicas.js    # Lógica da página de mecânicas.
-│   ├── 📜 nav.js          # Lógica para o menu de navegação lateral.
-│   ├── 📜 regras.js       # Lógica da página de regras.
-│   ├── 📜 teacher-mode.js # Lógica do Modo Professor para adicionar conteúdo.
-│   ├── 📜 tema.js         # Lógica da página de tema.
-│   └── 📜 ui.js           # Módulo para manipulação do DOM e da interface.
-├── 🚫 .gitignore
-├── 🌐 index.html
-├── 🌐 tema.html
-├── 🌐 mecanicas.html
-├── 🌐 regras.html
-├── 🌐 feedback.html
-├── ⚖️ LICENSE
-└── ℹ️ README.md
-
-```
-## ✨ Funcionalidades
-
-* **Co-criação em Tempo Real:** A turma pode decidir os elementos do jogo de forma interativa.
-* **Visualização dos 4 Pilares:** Escolha opções claras para Tema (Engajamento), Interação (Mecânica), Desafio (Regra) e Comunicação (Feedback).
-* **Geração de Protótipo:** A ferramenta constrói um mini-jogo jogável com base nas escolhas feitas.
-* **Modo Professor:** Uma nova funcionalidade que permite adicionar temas e perguntas personalizadas, que são salvas localmente no navegador do usuário.
-* **Acessibilidade:** Implementação de modo de alto contraste e leitura de perguntas em voz alta usando a Web Speech API.
-* **Design Polido:** Interface com tema escuro, ícones, animações e feedback visual ("juicy feedback") para uma experiência de usuário aprimorada.
-  
 ---
 
-## 🧩 Responsabilidades dos Módulos JavaScript
-A lógica foi dividida para tornar o código mais legível e fácil de manter:
+## 📖 Sobre a Plataforma
 
-* `main.js`: O "maestro". Ele inicializa a aplicação e coordena a comunicação entre os outros módulos.
+O **Criador de Mini-Jogos Didáticos** é uma ferramenta web interativa desenvolvida como atividade prática para a disciplina de **Produção de Jogos Educativos**. A aplicação permite que professores e estudantes projetem coletivamente um protótipo de jogo educacional, tomando decisões baseadas nos quatro pilares essenciais do Game Design:
 
-* `ui.js`: O "cenógrafo". Responsável por todas as interações diretas com o HTML: buscar elementos, trocar de tela, exibir mensagens, atualizar status, etc.
+- **Tema (Engajamento)** — `tema.html`
+- **Interação (Mecânica)** — `mecanicas.html`
+- **Desafio (Regra)** — `regras.html`
+- **Comunicação (Feedback)** — `feedback.html`
 
-* `configurator.js`: O "arquiteto". Gerencia o estado e os eventos da tela de configuração, coletando as escolhas do usuário.
+O objetivo é demonstrar, de forma prática e colaborativa, como esses quatro pilares se unem para criar uma experiência de aprendizagem funcional, acessível e divertida.
 
-* `game.js`: O "diretor do jogo". Contém toda a lógica de gameplay: iniciar o jogo, controlar o fluxo de perguntas, verificar respostas e gerenciar o estado de vitória/derrota.
+- **Acesse online (Vercel):** [https://criador-de-mini-jogos-didaticos.vercel.app](https://criador-de-mini-jogos-didaticos.vercel.app)
+- **Fundamentação Teórica:** [`docs/GameDesign.pdf`](docs/GameDesign.pdf)
 
-* `data.js`: A "biblioteca". Um local centralizado para armazenar todo o conteúdo do jogo, como perguntas, respostas e títulos.
+---
 
-* `data-manager.js`: O "curador". Responsável por carregar os dados padrão do jogo e mesclá-los com quaisquer dados personalizados salvos no localStorage (modo professor).* 
+## 🚀 Principais Funcionalidades
 
-* `audio.js`: O "engenheiro de som". Isola a complexidade da Web Audio API para tocar os sons de feedback.
+### 🎮 Co-criação e Geração de Protótipo em Tempo Real
+* **Configurador Interativo (`index.html`):** A turma escolhe coletivamente Tema, Mecânica, Regra e Feedback para gerar um mini-jogo jogável na hora.
+* **Páginas Dedicadas aos 4 Pilares:** Atividades específicas para explorar cada pilar do Game Design (`tema.html`, `mecanicas.html`, `regras.html`, `feedback.html`).
 
-* `nav.js`: O "guia". Gerencia o menu de navegação lateral, permitindo que o usuário mude de tela.
+### 👩‍🏫 Modo Professor
+* **Personalização Local:** Permite adicionar novos temas e perguntas personalizadas diretamente na interface, salvos no `localStorage` do navegador e mesclados aos dados padrão.
 
-* `common.js`: Importa lógicas compartilhadas, como a renderização do rodapé, para as páginas secundárias.
-
-* `teacher-mode.js`: Controla a interface e a lógica do Modo Professor, permitindo a criação de novos temas e perguntas.
-
-* `accessibility.js`: Implementa as funcionalidades de acessibilidade, como o modo de alto contraste e a síntese de fala.
-
-* `mecanicas.js`, `regras.js`, `tema.js`: Contêm as lógicas específicas para as atividades de cada uma das páginas dos pilares.
-
-## 🚀 Como Usar e Acessar a Versão Online
-
-1.  Clone este repositório ou baixe o arquivo `index.html`.
-2.  Abra o arquivo `index.html` em qualquer navegador de internet moderno (Google Chrome, Firefox, etc.).
-3.  Siga as instruções na tela para projetar e construir seu mini-jogo!
-
-Ou acesse a versão online via GitHub Pages: **[https://skyzinha-chan.github.io/Criador-de-Mini-Jogos-Didaticos/](https://skyzinha-chan.github.io/Criador-de-Mini-Jogos-Didaticos/)**
+### ♿ Acessibilidade & Feedback Sensorial
+* **Alto Contraste & Síntese de Voz:** Modo de alto contraste e leitura de perguntas em voz alta via **Web Speech API** (`accessibility.js`).
+* **Juicy Feedback:** Efeitos sonoros sintetizados via **Web Audio API** (`audio.js`) e animações visuais em tema escuro.
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-<p align="center">
-  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white">
-  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
-  <img alt="TailwindCSS" src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white">
-</p>
+| Tecnologia | Finalidade |
+| :--- | :--- |
+| **HTML5** | Estrutura semântica multipágina (`index.html` e páginas dos 4 pilares) |
+| **CSS3** | Estilização com tema escuro, animações e modo de alto contraste |
+| **JavaScript (ES6+ Modules)** | Arquitetura modular client-side sem dependências externas |
+| **Web Audio API** | Síntese de áudio em tempo real para feedback sonoro |
+| **Web Speech API** | Leitura de perguntas em voz alta para acessibilidade |
+| **LocalStorage** | Persistência local de temas e perguntas no Modo Professor |
+| **Vercel** | Hospedagem e deploy contínuo integrado ao GitHub |
 
-* **HTML5:** Utilizado para a estruturação semântica de todo o conteúdo da aplicação.
-* **TailwindCSS:** Framework CSS utilizado via CDN para a criação de um design responsivo e moderno de forma ágil.
-* **JavaScript (Vanilla):** Responsável por toda a lógica de interatividade, configuração do jogo e manipulação do DOM.
+---
+
+## 🗂️ Estrutura do Projeto
+
+```text
+├── assets/                  # Recursos visuais e mídias
+├── css/
+│   └── style.css            # Folha de estilos e customizações visuais
+├── docs/
+│   └── GameDesign.pdf       # Artigo de fundamentação teórica
+├── js/
+│   ├── accessibility.js     # Alto contraste e leitura em voz alta (Web Speech API)
+│   ├── audio.js             # Controle e síntese de áudio (Web Audio API)
+│   ├── common.js            # Lógicas compartilhadas (rodapé)
+│   ├── configurator.js      # Lógica da tela de configuração do jogo
+│   ├── data-manager.js      # Carregamento e mesclagem de dados padrão e customizados
+│   ├── data.js              # Banco de perguntas, respostas e títulos
+│   ├── feedback.js          # Lógica da página de feedback
+│   ├── game.js              # Motor principal de gameplay
+│   ├── main.js              # Ponto de entrada e orquestração dos módulos
+│   ├── mecanicas.js         # Lógica da página de mecânicas
+│   ├── nav.js               # Menu de navegação lateral
+│   ├── regras.js            # Lógica da página de regras
+│   ├── teacher-mode.js      # Modo Professor (criação de temas e perguntas)
+│   ├── tema.js              # Lógica da página de tema
+│   └── ui.js                # Manipulação do DOM e interface
+├── index.html               # Aplicação principal e configurador
+├── tema.html                # Pilar: Tema (Engajamento)
+├── mecanicas.html           # Pilar: Mecânicas (Interação)
+├── regras.html              # Pilar: Regras (Desafio)
+├── feedback.html            # Pilar: Feedback (Comunicação)
+├── package.json             # Script local de desenvolvimento (npm run dev)
+├── LICENSE                  # Licença do projeto
+└── README.md                # Documentação do repositório
+```
 
 ---
 
+## 💻 Como Rodar o Projeto Localmente
 
-## ⚖️ Licença
+### Pré-requisitos
+* **Node.js** (versão 18 ou superior)
 
-Este projeto possui um licenciamento duplo para separar o código-fonte do conteúdo acadêmico.
+### Passo a passo
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/skyzinha-chan/Criador-de-Mini-Jogos-Didaticos.git
+   cd Criador-de-Mini-Jogos-Didaticos
+   ```
 
-* O **código-fonte** da ferramenta (`index.html`) é licenciado sob a **[Licença MIT](LICENSE)**.
-* O **conteúdo textual e educacional** do artigo (`GameDesign.pdf`) é licenciado sob a **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](http://creativecommons.org/licenses/by-nc-sa/4.0/)**.
-
-<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Licença Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a>
+2. **Inicie o servidor local:**
+   ```bash
+   npm run dev
+   ```
+   Acesse o endereço exibido no terminal (por padrão `http://localhost:3000`).
 
 ---
+
+## ⚖️ Licenciamento
+
+Este projeto está licenciado sob os termos do arquivo [`LICENSE`](LICENSE).
 
 ---
 
@@ -143,11 +146,7 @@ Este projeto possui um licenciamento duplo para separar o código-fonte do conte
 
 </div>
 
-
-
 <div align="center">
-
-
 
 <table>
   <tr>
@@ -165,12 +164,11 @@ Este projeto possui um licenciamento duplo para separar o código-fonte do conte
         <sub><b>Talita Mendonça Marques</b></sub>
       </a>
     </td>
-    
   </tr>
 </table>
 
 **Licenciatura em Ciência da Computação**
 <br>
-Instituto Federal de Mato Grosso do Sul - **Campus Jardim**
+Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso do Sul - **Campus Jardim**
 
 </div>
