@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { loadData } from '../utils/dataManager.js';
 import { playSound } from '../utils/audio.js';
+import { getActivityByShortCode } from '../services/submissionService.js';
 
 function speakText(text) {
   if ('speechSynthesis' in window) {
@@ -46,6 +48,29 @@ export default function HomePage() {
   const [opt3, setOpt3] = useState('');
   const [correctOpt, setCorrectOpt] = useState(0);
   const [teacherStatus, setTeacherStatus] = useState('');
+
+  // Entrar como Aluno (código curto)
+  const navigate = useNavigate();
+  const [studentModalOpen, setStudentModalOpen] = useState(false);
+  const [shortCodeInput, setShortCodeInput] = useState('');
+  const [codeError, setCodeError] = useState('');
+
+  async function handleJoinByCode(e) {
+    e.preventDefault();
+    setCodeError('');
+    try {
+      const act = await getActivityByShortCode(shortCodeInput);
+      if (!act) {
+        setCodeError('Código não encontrado ou atividade encerrada.');
+        return;
+      }
+      setStudentModalOpen(false);
+      navigate(`/atividade/${act.id}`);
+    } catch (err) {
+      console.error(err);
+      setCodeError('Erro ao buscar atividade.');
+    }
+  }
 
   useEffect(() => {
     if (highContrast) {
@@ -168,13 +193,22 @@ export default function HomePage() {
             {highContrast ? '☀️ Contraste Normal' : '🌗 Alto Contraste'}
           </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setTeacherModalOpen(true)}
-          className="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-semibold transition"
-        >
-          👩‍🏫 Modo Professor
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setStudentModalOpen(true)}
+            className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold transition"
+          >
+            🎓 Sou Aluno (Código)
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/professor')}
+            className="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-semibold transition"
+          >
+            👩‍🏫 Área do Professor
+          </button>
+        </div>
       </div>
 
       {/* TELA DE CONFIGURAÇÃO */}
@@ -515,6 +549,46 @@ export default function HomePage() {
                   💾 Salvar Pergunta
                 </button>
               </div>
+            </form>
+          </div>
+        </div>
+      )}
+      {/* MODAL ENTRAR COM CÓDIGO (ALUNO) */}
+      {studentModalOpen && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+          <div className="bg-gray-800 border border-gray-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xl font-bold">🎓 Entrar na Atividade</h3>
+              <button
+                type="button"
+                onClick={() => setStudentModalOpen(false)}
+                className="text-gray-400 hover:text-white text-2xl leading-none"
+              >
+                &times;
+              </button>
+            </div>
+            <form onSubmit={handleJoinByCode} className="space-y-4">
+              <div>
+                <label className="block text-sm text-gray-300 mb-1">
+                  Digite o código da atividade (6 caracteres)
+                </label>
+                <input
+                  type="text"
+                  required
+                  maxLength={6}
+                  value={shortCodeInput}
+                  onChange={(e) => setShortCodeInput(e.target.value.toUpperCase())}
+                  placeholder="Ex: A7K9P2"
+                  className="w-full bg-gray-900 border border-gray-600 rounded-xl px-4 py-2.5 text-center font-mono text-xl tracking-widest text-white uppercase"
+                />
+              </div>
+              {codeError && <p className="text-rose-400 text-sm">{codeError}</p>}
+              <button
+                type="submit"
+                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold transition"
+              >
+                Entrar
+              </button>
             </form>
           </div>
         </div>

@@ -1,0 +1,144 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: classrooms
+    // Fields:
+    //   - teacherId: string (required, immutable, Firebase Auth UID)
+    //   - discipline: string (required, 1..100 chars)
+    //   - name: string (required, 1..100 chars)
+    //   - students: list of strings (required, max 500 items)
+    //   - createdAt: timestamp (required, immutable)
+    //
+    // Collection: questions
+    // Fields:
+    //   - teacherId: string (required for teacher-owned questions, immutable)
+    //   - isPreset: bool (optional, cannot be set to true by clients)
+    //
+    // Collection: activities
+    // Fields:
+    //   - teacherId: string (required, immutable, Firebase Auth UID)
+    //   - classroomId: string (required, 1..128 chars)
+    //   - title: string (required, 1..200 chars)
+    //   - active: bool (required)
+    //
+    // Collection: submissions
+    // Fields:
+    //   - activityId: string (required, immutable, 1..128 chars)
+    //   - teacherId: string (required, immutable, 1..128 chars)
+    //   - studentName: string (required, 1..100 chars)
+    //   - score: number (required, int or float, 0..100000)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isTeacherOwner(teacherId) {
+      return isAuthenticated() && request.auth.uid == teacherId;
+    }
+
+    function validString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidClassroom(data) {
+      return data.keys().hasAll(['teacherId', 'discipline', 'name', 'students', 'createdAt']) &&
+             validString(data.teacherId, 1, 128) &&
+             validString(data.discipline, 1, 100) &&
+             validString(data.name, 1, 100) &&
+             data.students is list && data.students.size() <= 500 &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidQuestion(data) {
+      return data.keys().hasAll(['teacherId']) &&
+             validString(data.teacherId, 1, 128) &&
+             (!('isPreset' in data) || data.isPreset is bool);
+    }
+
+    function isValidActivity(data) {
+      return data.keys().hasAll(['teacherId', 'classroomId', 'title', 'active']) &&
+             validString(data.teacherId, 1, 128) &&
+             validString(data.classroomId, 1, 128) &&
+             validString(data.title, 1, 200) &&
+             data.active is bool;
+    }
+
+    function isValidSubmission(data) {
+      return data.keys().hasAll(['activityId', 'teacherId', 'studentName', 'score']) &&
+             validString(data.activityId, 1, 128) &&
+             validString(data.teacherId, 1, 128) &&
+             validString(data.studentName, 1, 100) &&
+             (data.score is int || data.score is float) &&
+             data.score >= 0 && data.score <= 100000;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /classrooms/{classroomId} {
+      allow read: if isTeacherOwner(resource.data.teacherId);
+      allow create: if isTeacherOwner(request.resource.data.teacherId) &&
+                       isValidClassroom(request.resource.data);
+      allow update: if isTeacherOwner(resource.data.teacherId) &&
+                       request.resource.data.teacherId == resource.data.teacherId &&
+                       request.resource.data.createdAt == resource.data.createdAt &&
+                       isValidClassroom(request.resource.data);
+      allow delete: if isTeacherOwner(resource.data.teacherId);
+    }
+
+    match /questions/{questionId} {
+      allow read: if isAuthenticated();
+      allow create: if isTeacherOwner(request.resource.data.teacherId) &&
+                       isValidQuestion(request.resource.data) &&
+                       (!('isPreset' in request.resource.data) || request.resource.data.isPreset == false);
+      allow update: if isTeacherOwner(resource.data.teacherId) &&
+                       request.resource.data.teacherId == resource.data.teacherId &&
+                       (!('isPreset' in request.resource.data) ||
+                         (('isPreset' in resource.data) && request.resource.data.isPreset == resource.data.isPreset)) &&
+                       isValidQuestion(request.resource.data);
+      allow delete: if isTeacherOwner(resource.data.teacherId);
+    }
+
+    match /activities/{activityId} {
+      allow read: if resource.data.active == true || isTeacherOwner(resource.data.teacherId);
+      allow create: if isTeacherOwner(request.resource.data.teacherId) &&
+                       isValidActivity(request.resource.data);
+      allow update: if isTeacherOwner(resource.data.teacherId) &&
+                       request.resource.data.teacherId == resource.data.teacherId &&
+                       isValidActivity(request.resource.data);
+      allow delete: if isTeacherOwner(resource.data.teacherId);
+    }
+
+    match /submissions/{submissionId} {
+      allow read: if isTeacherOwner(resource.data.teacherId);
+      allow create: if isValidSubmission(request.resource.data);
+      allow update: if isTeacherOwner(resource.data.teacherId) &&
+                       request.resource.data.teacherId == resource.data.teacherId &&
+                       request.resource.data.activityId == resource.data.activityId &&
+                       isValidSubmission(request.resource.data);
+      allow delete: if isTeacherOwner(resource.data.teacherId);
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

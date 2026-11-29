@@ -90,6 +90,15 @@ export default function Navbar() {
               🧑‍💻 Autores
             </Link>
           </li>
+          <li>
+            <Link
+              to="/professor"
+              onClick={() => setMenuOpen(false)}
+              className="block text-purple-300 font-semibold hover:text-white hover:bg-gray-700 p-2 rounded-md"
+            >
+              👩‍🏫 Área do Professor
+            </Link>
+          </li>
         </ul>
       </aside>
     </>
