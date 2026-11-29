@@ -1,9 +1,0 @@
-{
-  "name": "Criador de Mini-Jogos Didáticos",
-  "short_name": "Mini-Jogos",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#7c3aed",
-  "icons": []
-}

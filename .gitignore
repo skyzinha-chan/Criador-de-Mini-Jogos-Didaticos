@@ -17,4 +17,5 @@ yarn-error.log*
 # Pasta de dependências (boa prática, caso decida instalar dependências no futuro)
 node_modules/
 .vercel
+dist
 .env*
