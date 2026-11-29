@@ -1,5 +1,5 @@
 # 🎮 CRIADOR DE MINI-JOGOS DIDÁTICOS
-### Ferramenta web interativa para co-criação de jogos educacionais baseada nos 4 Pilares do Game Design
+### Plataforma educacional interativa para co-criação, aplicação e análise de mini-jogos baseada nos 4 Pilares do Game Design
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=312e81,4338ca,6d28d9,7c3aed&height=120&text=CRIADOR%20DE%20MINI-JOGOS%20DIDÁTICOS&fontAlign=50&fontSize=28&desc=Produção%20de%20Jogos%20Educativos%20•%204%20Pilares%20do%20Game%20Design&descAlign=50&descAlignY=75" alt="Banner Criador de Mini-Jogos Didáticos" />
@@ -7,14 +7,15 @@
 
 <p align="center">
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Inter&weight=700&size=20&duration=4000&pause=1000&color=7C3AED&center=true&vCenter=true&width=750&lines=Co-criação+de+Mini-Jogos+Educacionais+em+Tempo+Real;Regras+%E2%80%A2+Mec%C3%A2nicas+%E2%80%A2+Feedback+%E2%80%A2+Engajamento;Modo+Professor+com+Temas+e+Perguntas+Personalizadas;Acessibilidade+com+Alto+Contraste+e+Leitura+em+Voz+Alta" alt="Typing SVG"/>
+    <img src="https://readme-typing-svg.herokuapp.com?font=Inter&weight=700&size=20&duration=4000&pause=1000&color=7C3AED&center=true&vCenter=true&width=750&lines=Co-criação+de+Mini-Jogos+Educacionais+em+Tempo+Real;Login+Google+%E2%80%A2+Turmas+%E2%80%A2+Importação+XLSX%2FDOCX%2FPDF%2FTXT;QR+Code+%E2%80%A2+Código+Curto+%E2%80%A2+Métricas+ao+Vivo+e+Devolutiva;PWA+Offline+%E2%80%A2+Acessibilidade+e+Leitura+em+Voz+Alta" alt="Typing SVG"/>
   </a>
 </p>
 
 <p align="center">
-  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white">
-  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white">
-  <img alt="JavaScript ES6+" src="https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+  <img alt="React 18" src="https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
+  <img alt="Vite 5" src="https://img.shields.io/badge/Vite_5-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E">
+  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black">
+  <img alt="PWA Offline" src="https://img.shields.io/badge/PWA-Offline_Ready-7c3aed?style=for-the-badge&logo=pwa&logoColor=white">
   <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
 </p>
 
@@ -28,14 +29,9 @@
 
 ## 📖 Sobre a Plataforma
 
-O **Criador de Mini-Jogos Didáticos** é uma ferramenta web interativa desenvolvida como atividade prática para a disciplina de **Produção de Jogos Educativos**. A aplicação permite que professores e estudantes projetem coletivamente um protótipo de jogo educacional, tomando decisões baseadas nos quatro pilares essenciais do Game Design:
+O **Criador de Mini-Jogos Didáticos** é uma plataforma web interativa desenvolvida inicialmente para a disciplina de **Produção de Jogos Educativos** (IFMS – Câmpus Jardim) e evoluída para uso real em sala de aula.
 
-- **Tema (Engajamento)** — `tema.html`
-- **Interação (Mecânica)** — `mecanicas.html`
-- **Desafio (Regra)** — `regras.html`
-- **Comunicação (Feedback)** — `feedback.html`
-
-O objetivo é demonstrar, de forma prática e colaborativa, como esses quatro pilares se unem para criar uma experiência de aprendizagem funcional, acessível e divertida.
+Ela une a criação colaborativa de mini-jogos baseada nos **4 Pilares do Game Design** (**Tema**, **Mecânicas**, **Regras** e **Feedback**) com uma **Área do Professor** completa integrada ao **Firebase**, permitindo gerenciar turmas, aplicar atividades gamificadas e acompanhar o desempenho dos alunos em tempo real.
 
 - **Acesse online (Vercel):** [https://criador-de-mini-jogos-didaticos.vercel.app](https://criador-de-mini-jogos-didaticos.vercel.app)
 - **Fundamentação Teórica:** [`docs/GameDesign.pdf`](docs/GameDesign.pdf)
@@ -44,16 +40,29 @@ O objetivo é demonstrar, de forma prática e colaborativa, como esses quatro pi
 
 ## 🚀 Principais Funcionalidades
 
-### 🎮 Co-criação e Geração de Protótipo em Tempo Real
-* **Configurador Interativo (`index.html`):** A turma escolhe coletivamente Tema, Mecânica, Regra e Feedback para gerar um mini-jogo jogável na hora.
-* **Páginas Dedicadas aos 4 Pilares:** Atividades específicas para explorar cada pilar do Game Design (`tema.html`, `mecanicas.html`, `regras.html`, `feedback.html`).
+### 🎮 Modo Livre / Co-criação (`/` e `/game-design`)
+* **Configurador dos 4 Pilares:** Selecione **Tema**, **Mecânica**, **Regra** e **Feedback** com barra de progresso dinâmica para gerar um protótipo jogável na hora.
+* **Pilares do Game Design (`/game-design`):** Hub explicativo com páginas dedicadas para Tema, Mecânicas, Regras e Feedback.
+* **Acessibilidade:** Modo de alto contraste, leitura de perguntas em voz alta (**Web Speech API**) e feedback sonoro (**Web Audio API**).
 
-### 👩‍🏫 Modo Professor
-* **Personalização Local:** Permite adicionar novos temas e perguntas personalizadas diretamente na interface, salvos no `localStorage` do navegador e mesclados aos dados padrão.
+### 👩‍🏫 Área do Professor (`/professor`)
+* **Login com Google (Firebase Auth):** Acesso seguro às turmas, perguntas e métricas do professor.
+* **Disciplinas & Turmas:** Seleção padronizada com disciplinas de **Computação / Tecnologia** e obrigatórias da **LDB / Novo Ensino Médio (2026)**, anos/séries (`1º Ano` a `3ª Série EM`) e turmas (`A` a `F`).
+* **Importação de Lista de Alunos:** Cadastro manual ou importação automática direto no navegador a partir de arquivos **`.txt`**, **`.csv`**, **`.xlsx`**, **`.docx`** e **`.pdf`**.
+* **Banco de Perguntas & Atividades:** Crie perguntas personalizadas, combine com perguntas pré-existentes, escolha a **Mecânica** (*Múltipla Escolha*, *Arrastar e Soltar*, *Digitar Resposta*), **Regra** (*Tempo* ou *Vidas*) e **Feedback** (*Visual + Sons* ou *Apenas Visual*), e edite atividades a qualquer momento.
+* **Compartilhamento Flexível:** Gere simultaneamente **Link direto**, **QR Code** e **Código curto de 6 caracteres** (estilo Kahoot).
 
-### ♿ Acessibilidade & Feedback Sensorial
-* **Alto Contraste & Síntese de Voz:** Modo de alto contraste e leitura de perguntas em voz alta via **Web Speech API** (`accessibility.js`).
-* **Juicy Feedback:** Efeitos sonoros sintetizados via **Web Audio API** (`audio.js`) e animações visuais em tema escuro.
+### 🎓 Experiência do Aluno (`/atividade/:id`)
+* **Acesso Rápido & Retomada:** Entra pelo link, QR Code ou código curto. Se sair e voltar com o mesmo nome e código, continua exatamente de onde parou.
+* **Feedback Formativo (sem nota):** O aluno **não vê a nota**; recebe os **temas que precisa revisar** e, quando o professor envia uma **devolutiva individual**, visualiza a mensagem ao reabrir a atividade.
+
+### 📊 Painel de Métricas em Tempo Real
+* **Acompanhamento ao Vivo:** Veja quem já começou (`⏳ Em andamento 2/8`) e quem concluiu (`✅ Concluído 8/8`) em tempo real.
+* **Desempenho por Teste:** Gráfico de **Acertos vs. Erros por Pergunta**, **Comparativo entre Turmas** e **Mapa de Calor por Tema**.
+* **Exportação:** Baixe relatórios em **CSV** ou salve o dashboard em **PDF**.
+
+### 📱 Modo Offline (PWA)
+* **Service Worker + Manifesto Web:** Cacheia recursos para manter a aplicação acessível mesmo em escolas com internet instável.
 
 ---
 
@@ -61,69 +70,37 @@ O objetivo é demonstrar, de forma prática e colaborativa, como esses quatro pi
 
 | Tecnologia | Finalidade |
 | :--- | :--- |
-| **HTML5** | Estrutura semântica multipágina (`index.html` e páginas dos 4 pilares) |
-| **CSS3** | Estilização com tema escuro, animações e modo de alto contraste |
-| **JavaScript (ES6+ Modules)** | Arquitetura modular client-side sem dependências externas |
-| **Web Audio API** | Síntese de áudio em tempo real para feedback sonoro |
-| **Web Speech API** | Leitura de perguntas em voz alta para acessibilidade |
-| **LocalStorage** | Persistência local de temas e perguntas no Modo Professor |
+| **React 18 + React Router** | Interface reativa e roteamento SPA |
+| **Vite 5** | Bundler e servidor de desenvolvimento ultrarrápido |
+| **Firebase (Auth + Firestore)** | Login Google, banco em tempo real e regras de segurança |
+| **xlsx, mammoth, pdfjs-dist** | Leitura client-side de listas de alunos em Excel, Word e PDF |
+| **qrcode.react** | Geração de QR Codes para acesso rápido em sala |
+| **Web Audio & Web Speech API** | Feedback sonoro e leitura em voz alta para acessibilidade |
+| **PWA (Service Worker)** | Suporte offline para ambientes escolares |
 | **Vercel** | Hospedagem e deploy contínuo integrado ao GitHub |
-
----
-
-## 🗂️ Estrutura do Projeto
-
-```text
-├── assets/                  # Recursos visuais e mídias
-├── css/
-│   └── style.css            # Folha de estilos e customizações visuais
-├── docs/
-│   └── GameDesign.pdf       # Artigo de fundamentação teórica
-├── js/
-│   ├── accessibility.js     # Alto contraste e leitura em voz alta (Web Speech API)
-│   ├── audio.js             # Controle e síntese de áudio (Web Audio API)
-│   ├── common.js            # Lógicas compartilhadas (rodapé)
-│   ├── configurator.js      # Lógica da tela de configuração do jogo
-│   ├── data-manager.js      # Carregamento e mesclagem de dados padrão e customizados
-│   ├── data.js              # Banco de perguntas, respostas e títulos
-│   ├── feedback.js          # Lógica da página de feedback
-│   ├── game.js              # Motor principal de gameplay
-│   ├── main.js              # Ponto de entrada e orquestração dos módulos
-│   ├── mecanicas.js         # Lógica da página de mecânicas
-│   ├── nav.js               # Menu de navegação lateral
-│   ├── regras.js            # Lógica da página de regras
-│   ├── teacher-mode.js      # Modo Professor (criação de temas e perguntas)
-│   ├── tema.js              # Lógica da página de tema
-│   └── ui.js                # Manipulação do DOM e interface
-├── index.html               # Aplicação principal e configurador
-├── tema.html                # Pilar: Tema (Engajamento)
-├── mecanicas.html           # Pilar: Mecânicas (Interação)
-├── regras.html              # Pilar: Regras (Desafio)
-├── feedback.html            # Pilar: Feedback (Comunicação)
-├── package.json             # Script local de desenvolvimento (npm run dev)
-├── LICENSE                  # Licença do projeto
-└── README.md                # Documentação do repositório
-```
 
 ---
 
 ## 💻 Como Rodar o Projeto Localmente
 
-### Pré-requisitos
-* **Node.js** (versão 18 ou superior)
-
-### Passo a passo
 1. **Clone o repositório:**
    ```bash
    git clone https://github.com/skyzinha-chan/Criador-de-Mini-Jogos-Didaticos.git
    cd Criador-de-Mini-Jogos-Didaticos
    ```
 
-2. **Inicie o servidor local:**
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure o Firebase:**
+   Copie `.env.local.example` para `.env.local` e preencha com as chaves do seu projeto Firebase.
+
+4. **Inicie o servidor de desenvolvimento:**
    ```bash
    npm run dev
    ```
-   Acesse o endereço exibido no terminal (por padrão `http://localhost:3000`).
 
 ---
 
@@ -152,14 +129,14 @@ Este projeto está licenciado sob os termos do arquivo [`LICENSE`](LICENSE).
   <tr>
     <td align="center">
       <a href="https://github.com/767616/LeonardoVinicius767616">
-        <img src="https://github.com/skyzinha-chan/Criador-de-Mini-Jogos-Didaticos/blob/main/assets/leonardo-vinicius.jpg?raw=true" width="150px;" alt="Foto de Leonardo Vinicius da Costa Gomes" style="border-radius:50%;"/>
+        <img src="https://github.com/skyzinha-chan/Criador-de-Mini-Jogos-Didaticos/blob/main/public/assets/leonardo-vinicius.jpg?raw=true" width="150px;" alt="Foto de Leonardo Vinicius da Costa Gomes" style="border-radius:50%;"/>
         <br />
         <sub><b>Leonardo Vinicius da Costa Gomes</b></sub>
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/skyzinha-chan">
-        <img src="https://github.com/skyzinha-chan/Criador-de-Mini-Jogos-Didaticos/blob/main/assets/talita-mendonca.jpg?raw=true" width="150px;" alt="Foto de Talita Mendonça Marques" style="border-radius:50%;"/>
+        <img src="https://github.com/skyzinha-chan/Criador-de-Mini-Jogos-Didaticos/blob/main/public/assets/talita-mendonca.jpg?raw=true" width="150px;" alt="Foto de Talita Mendonça Marques" style="border-radius:50%;"/>
         <br />
         <sub><b>Talita Mendonça Marques</b></sub>
       </a>
